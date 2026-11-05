@@ -2,25 +2,44 @@ import { useEffect, useState } from "react";
 import { fetchProperties } from "./api/client";
 import PropertyCard from "./PropertyCard";
 import PropertyFilters from "./PropertyFilters";
+import Pagination from "./Pagination";
 
 export default function ListingsPage() {
   const [filters, setFilters] = useState({});
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [itemsPerPage] = useState(20);
 
   useEffect(() => {
     let cancelled = false;
     setLoading(true);
     setError(null);
+    const offset = (currentPage - 1) * itemsPerPage;
 
-    fetchProperties({ ...filters, limit: 20, offset: 0 })
+    fetchProperties({ ...filters, limit: itemsPerPage, offset })
       .then((result) => { if (!cancelled) setData(result); })
       .catch((err) => { if (!cancelled) setError(err.message); })
       .finally(() => { if (!cancelled) setLoading(false); });
 
     return () => { cancelled = true; };
-  }, [filters]);
+  }, [filters, currentPage, itemsPerPage]);
+
+  function handleSearch(newFilters) {
+    setFilters(newFilters);
+    setCurrentPage(1);
+  }
+
+  function handleClear() {
+    setFilters({});
+    setCurrentPage(1);
+  }
+
+  function handlePageChange(page) {
+    setCurrentPage(page);
+    window.scrollTo(0, 0);
+  }
 
   let content;
   if (loading) {
@@ -34,12 +53,21 @@ export default function ListingsPage() {
       </p>
     );
   } else {
+    const start = (currentPage - 1) * itemsPerPage + 1;
+    const end = start + data.results.length - 1;
+    const totalPages = Math.ceil(data.total / itemsPerPage);
+
     content = (
       <>
-        <p>Showing {data.results.length} of {data.total} properties</p>
+        <p>Showing {start}-{end} of {data.total} properties</p>
         <div className="grid">
           {data.results.map((p) => <PropertyCard key={p.id} property={p} />)}
         </div>
+        <Pagination
+          currentPage={currentPage}
+          totalPages={totalPages}
+          onPageChange={handlePageChange}
+        />
       </>
     );
   }
@@ -47,7 +75,7 @@ export default function ListingsPage() {
   return (
     <div className="listings">
       <h1>Properties</h1>
-      <PropertyFilters onSearch={setFilters} onClear={() => setFilters({})} />
+      <PropertyFilters onSearch={handleSearch} onClear={handleClear} />
       {content}
     </div>
   );
