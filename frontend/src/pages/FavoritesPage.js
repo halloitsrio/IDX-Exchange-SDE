@@ -1,5 +1,5 @@
-import PropertyCard from "./PropertyCard";
-import { useFavorites } from "./hooks/useFavorites";
+import PropertyCard from "../components/PropertyCard";
+import { useFavorites } from "../hooks/useFavorites";
 
 export default function FavoritesPage() {
   const { favorites, count } = useFavorites();

@@ -1,9 +1,9 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import ListingsPage from "./ListingsPage";
-import PropertyDetailPage from "./PropertyDetailPage";
-import FavoritesPage from "./FavoritesPage";
-import NavBar from "./NavBar";
-import ErrorBoundary from "./ErrorBoundary";
+import ListingsPage from "./pages/ListingsPage";
+import PropertyDetailPage from "./pages/PropertyDetailPage";
+import FavoritesPage from "./pages/FavoritesPage";
+import NavBar from "./components/NavBar";
+import ErrorBoundary from "./components/ErrorBoundary";
 import "./App.css";
 
 export default function App() {

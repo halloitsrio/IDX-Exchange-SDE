@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import PropertyImageCarousel from "./PropertyImageCarousel";
-import { useFavorites } from "./hooks/useFavorites";
+import { useFavorites } from "../hooks/useFavorites";
 
 export default function PropertyCard({ property }) {
   const navigate = useNavigate();
