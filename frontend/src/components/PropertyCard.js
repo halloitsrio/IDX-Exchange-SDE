@@ -1,6 +1,22 @@
 import { useNavigate } from "react-router-dom";
 import PropertyImageCarousel from "./PropertyImageCarousel";
 import { useFavorites } from "../hooks/useFavorites";
+import PropTypes from "prop-types";
+
+PropertyCard.propTypes = {
+  property: PropTypes.shape({
+    id: PropTypes.number,
+    L_ListingID: PropTypes.string.isRequired,
+    L_Address: PropTypes.string,
+    L_City: PropTypes.string,
+    L_State: PropTypes.string,
+    L_SystemPrice: PropTypes.number,
+    beds: PropTypes.number,
+    baths: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
+    sqft: PropTypes.number,
+    L_Photos: PropTypes.string,
+  }).isRequired,
+};
 
 export default function PropertyCard({ property }) {
   const navigate = useNavigate();
