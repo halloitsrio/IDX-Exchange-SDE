@@ -1,5 +1,5 @@
 import { NavLink } from "react-router-dom";
-import { useFavorites } from "./hooks/useFavorites";
+import { useFavorites } from "../hooks/useFavorites";
 
 export default function NavBar() {
   const { count } = useFavorites();

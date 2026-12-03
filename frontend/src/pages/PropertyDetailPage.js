@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { fetchPropertyDetail, fetchOpenHouses } from "./api/client";
-import PropertyImageGallery from "./PropertyImageGallery";
-import PropertyMap from "./PropertyMap";
-import OpenHouses from "./OpenHouses";
+import { fetchPropertyDetail, fetchOpenHouses } from "../api/client";
+import PropertyImageGallery from "../components/PropertyImageGallery";
+import PropertyMap from "../components/PropertyMap";
+import OpenHouses from "../components/OpenHouses";
 
 export default function PropertyDetailPage() {
   const { id } = useParams();
