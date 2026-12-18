@@ -11,10 +11,23 @@
 .card-body h2 { margin: 0 0 6px; font-size: 20px; }
 .card-body p { margin: 2px 0; color: #444; }
 
-.filters { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: end; margin-bottom: 20px; }
-.filters label { display: block; font-size: 12px; color: #555; }
-.filters input, .filters select { display: block; padding: 6px; width: 120px; }
-.filters button { padding: 8px 14px; cursor: pointer; }
+.filters {display: grid; grid-template-columns: repeat(4, 1fr);gap: 16px; padding: 16px 20px; margin-bottom: 24px; background: #fff; border: 1px solid #ddd; border-radius: 8px;}
+.filters .field { display: flex; flex-direction: column; gap: 4px; }
+.filters label { font-size: 12px; font-weight: 600; color: #555; }
+.filters input,
+.filters select {width: 100%; box-sizing: border-box; padding: 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 14px;}
+.filters .actions { grid-column: span 2; display: flex; gap: 8px; align-items: flex-end; }
+.filters button { padding: 9px 16px; border: 1px solid #ccc; border-radius: 4px; background: #fff; font-size: 14px; cursor: pointer;}
+.filters button[type="submit"] { background: #1976d2; border-color: #1976d2; color: #fff; }
+.filters button:hover { filter: brightness(0.95); }
+
+@media (max-width: 700px) {
+  .filters { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 480px) {
+  .filters { grid-template-columns: 1fr; }
+  .filters .actions { grid-column: span 1; }
+}
 
 .pagination { display: flex; gap: 6px; justify-content: center; align-items: center; margin: 28px 0; flex-wrap: wrap; }
 .pagination button { padding: 6px 12px; border: 1px solid #ccc; background: #fff; border-radius: 4px; cursor: pointer; }
