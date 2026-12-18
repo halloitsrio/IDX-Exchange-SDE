@@ -3,21 +3,28 @@ async function request(url) {
   try {
     res = await fetch(url);
   } catch (err) {
-    // Network failure: backend down, no connection, etc.
+    // Network failure: no response at all (e.g. the server is off, or no connection).
     throw new Error("Cannot reach the server. Is the backend running?");
   }
 
   if (!res.ok) {
-    // Try to read the error message our backend sends: { error: "..." }
-    let message = `Request failed with status ${res.status}`;
+    let body = null;
     try {
-      const body = await res.json();
-      if (body.error) message = body.error;
-      if (body.details) message += ": " + body.details.join(", ");
+      body = await res.json();
     } catch (e) {
-      // response wasn't JSON; keep the default message
+      // Response wasn't JSON
     }
-    throw new Error(message);
+
+    if (body && body.error) {
+      let message = body.error;
+      if (Array.isArray(body.details)) message += ": " + body.details.join(", ");
+      throw new Error(message);
+    }
+
+    if (res.status >= 500) {
+      throw new Error("Cannot reach the server. Is the backend running?");
+    }
+    throw new Error(`Request failed with status ${res.status}`);
   }
 
   return res.json();

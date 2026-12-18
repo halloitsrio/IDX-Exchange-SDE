@@ -23,34 +23,48 @@ export default function PropertyFilters({ onSearch, onClear }) {
     onClear();
   }
 
-  return (
+    return (
     <form className="filters" onSubmit={handleSubmit}>
-      <label htmlFor="city">City</label>
-      <input id="city" name="city" value={values.city} onChange={handleChange} />
+      <div className="field">
+        <label htmlFor="city">City</label>
+        <input id="city" name="city" value={values.city} onChange={handleChange} />
+      </div>
 
-      <label htmlFor="zipcode">ZIP code</label>
-      <input id="zipcode" name="zipcode" maxLength={5} value={values.zipcode} onChange={handleChange} />
+      <div className="field">
+        <label htmlFor="zipcode">ZIP code</label>
+        <input id="zipcode" name="zipcode" maxLength={5} value={values.zipcode} onChange={handleChange} />
+      </div>
 
-      <label htmlFor="minPrice">Min price</label>
-      <input id="minPrice" name="minPrice" type="number" min="0" value={values.minPrice} onChange={handleChange} />
+      <div className="field">
+        <label htmlFor="minPrice">Min price</label>
+        <input id="minPrice" name="minPrice" type="number" min="0" value={values.minPrice} onChange={handleChange} />
+      </div>
 
-      <label htmlFor="maxPrice">Max price</label>
-      <input id="maxPrice" name="maxPrice" type="number" min="0" value={values.maxPrice} onChange={handleChange} />
+      <div className="field">
+        <label htmlFor="maxPrice">Max price</label>
+        <input id="maxPrice" name="maxPrice" type="number" min="0" value={values.maxPrice} onChange={handleChange} />
+      </div>
 
-      <label htmlFor="beds">Beds</label>
-      <select id="beds" name="beds" value={values.beds} onChange={handleChange}>
-        <option value="">Any</option>
-        {[1, 2, 3, 4, 5].map((n) => <option key={n} value={n}>{n}+</option>)}
-      </select>
+      <div className="field">
+        <label htmlFor="beds">Beds</label>
+        <select id="beds" name="beds" value={values.beds} onChange={handleChange}>
+          <option value="">Any</option>
+          {[1, 2, 3, 4, 5].map((n) => <option key={n} value={n}>{n}+</option>)}
+        </select>
+      </div>
 
-      <label htmlFor="baths">Baths</label>
-      <select id="baths" name="baths" value={values.baths} onChange={handleChange}>
-        <option value="">Any</option>
-        {[1, 2, 3, 4].map((n) => <option key={n} value={n}>{n}+</option>)}
-      </select>
+      <div className="field">
+        <label htmlFor="baths">Baths</label>
+        <select id="baths" name="baths" value={values.baths} onChange={handleChange}>
+          <option value="">Any</option>
+          {[1, 2, 3, 4].map((n) => <option key={n} value={n}>{n}+</option>)}
+        </select>
+      </div>
 
-      <button type="submit">Search</button>
-      <button type="button" onClick={handleClear}>Clear Filters</button>
+      <div className="actions">
+        <button type="submit">Search</button>
+        <button type="button" onClick={handleClear}>Clear Filters</button>
+      </div>
     </form>
   );
 }
