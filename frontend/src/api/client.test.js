@@ -38,3 +38,13 @@ test("fetchPropertyDetail encodes the id in the URL", async () => {
 
   expect(global.fetch).toHaveBeenCalledWith("/api/properties/abc%20123");
 });
+
+test("treats a non-JSON 500 (dev proxy, backend down) as an unreachable server", async () => {
+  global.fetch.mockResolvedValue({
+    ok: false,
+    status: 500,
+    json: async () => { throw new Error("not json"); },
+  });
+
+  await expect(fetchProperties()).rejects.toThrow("Cannot reach the server");
+});
